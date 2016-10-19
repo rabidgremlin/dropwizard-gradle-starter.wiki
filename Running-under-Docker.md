@@ -28,11 +28,31 @@ defaultName: ${DEFAULT_NAME:-Stranger}
 # Build Docker image
 
 ## Create Dockerfile
-TBD
+Create a file named Dockerfile in the root of the project:
+
+```
+FROM openjdk:8-jdk-alpine
+COPY build/libs/dropwizard-gradle-starter-1.0.0-all.jar /usr/dropwizard-gradle-starter/
+COPY src/main/yml/server.yml /usr/dropwizard-gradle-starter/server.yml
+WORKDIR /usr/dropwizard-gradle-starter/
+
+CMD ["java", "-jar","dropwizard-gradle-starter-1.0.0-all.jar","server","server.yml"]
+```
 
 ## Build image
-TBD
+Run the following command to build the image:
+
+```
+docker build -t dropwizard-gradle-starter .
+```
 
 # Run Docker Image
-TBD
+To run the image:
+
+```
+docker run -it --rm -p 8080:8080 -p 8081:8081 -e TEMPLATE="hiya, %s" dropwizard-gradle-starter
+```
+
+The the -p option to map the ports and the use of the -e option to set the TEMPLATE environment variable to override the default template.
+
 
