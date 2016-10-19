@@ -1,9 +1,9 @@
-To run the app under docker requires a few extra steps.
+To run the app under Docker requires a few extra steps.
 
-# Configure the app to accepts environment variables
+## Configure the app to accepts environment variables
 To allow environment variables set on the container to be picked up by the Dropwizard app we need to make a few tweaks.
 
-## Enable EnvironmentVariableSubstitutor
+### Enable EnvironmentVariableSubstitutor
 
 As detailed here: http://www.dropwizard.io/1.0.2/docs/manual/core.html#environment-variables
 
@@ -17,7 +17,7 @@ bootstrap.setConfigurationSourceProvider(
         );
 ```
 
-## Update config file
+### Update config file
 Update the server.yml file to read:
 
 ```
@@ -25,9 +25,9 @@ template: ${TEMPLATE:-Hello, %s!}
 defaultName: ${DEFAULT_NAME:-Stranger}
 ```
 
-# Build Docker image
+## Build the Docker image
 
-## Create Dockerfile
+### Create a Dockerfile
 Create a file named Dockerfile in the root of the project:
 
 ```
@@ -39,20 +39,20 @@ WORKDIR /usr/dropwizard-gradle-starter/
 CMD ["java", "-jar","dropwizard-gradle-starter-1.0.0-all.jar","server","server.yml"]
 ```
 
-## Build image
+### Build the image
 Run the following command to build the image:
 
 ```
 docker build -t dropwizard-gradle-starter .
 ```
 
-# Run Docker Image
+## Run the Docker image
 To run the image:
 
 ```
 docker run -it --rm -p 8080:8080 -p 8081:8081 -e TEMPLATE="hiya, %s" dropwizard-gradle-starter
 ```
 
-The the -p option to map the ports and the use of the -e option to set the TEMPLATE environment variable to override the default template.
+Note the -p option to map the ports and the use of the -e option to set the TEMPLATE environment variable to override the default template specified in the server.yml
 
 
