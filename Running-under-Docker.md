@@ -7,7 +7,7 @@ To allow environment variables set on the container to be picked up by the Dropw
 
 As detailed here: http://www.dropwizard.io/1.0.2/docs/manual/core.html#environment-variables
 
-Add the following code to the initialize() method of your Application class
+Import io.dropwizard.configuration.* and add the following code to the initialize() method of your Application class
 
 ```
 bootstrap.setConfigurationSourceProvider(
